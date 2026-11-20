@@ -36,6 +36,46 @@ const char *serve_dir;
 
 void handle_sigint(int signo) { keep_going = 0; }
 
+static void *work(void *arg) {
+    connection_queue_t *queue = (connection_queue_t *)arg;
+
+    while (1) {
+        DEBUG_PRINT("Worker thread waiting for a connection...\n");
+        int client_fd = connection_queue_dequeue(queue);
+        if (client_fd == -1) {
+            return NULL;
+        }
+        DEBUG_PRINT("Worker thread got a connection\n");
+
+        char resource_name[256];
+        if (read_http_request(client_fd, resource_name) == -1) {
+            close(client_fd);
+            continue;
+        }
+
+        char *resource_path =
+            malloc(strlen(serve_dir) + strlen(resource_name) + 2);
+        if (resource_path == NULL) {
+            perror("malloc");
+            close(client_fd);
+            continue;
+        }
+        sprintf(resource_path, "%s/%s", serve_dir, resource_name);
+        DEBUG_PRINT("Resource path: %s\n", resource_path);
+
+        if (write_http_response(client_fd, resource_path) == -1) {
+            free(resource_path);
+            close(client_fd);
+            continue;
+        }
+
+        free(resource_path);
+        close(client_fd);
+    }
+
+    return NULL; // Unreachable
+}
+
 int main(int argc, char **argv) {
     // First argument is directory to serve, second is port
     if (argc != 3) {
@@ -68,6 +108,7 @@ int main(int argc, char **argv) {
     }
     DEBUG_PRINT("SIGPIPE ignored\n");
 
+    // Get address info for the server
     struct addrinfo hints = {.ai_family = AF_UNSPEC,
                              .ai_socktype = SOCK_STREAM,
                              .ai_flags = AI_PASSIVE};
@@ -99,8 +140,7 @@ int main(int argc, char **argv) {
     }
     DEBUG_PRINT("Socket bound\n");
 
-    // No longer need addrinfo
-    freeaddrinfo(res);
+    freeaddrinfo(res); // No longer need addrinfo
 
     if (listen(sock_fd, 5) == -1) {
         perror("listen");
@@ -108,6 +148,53 @@ int main(int argc, char **argv) {
         return 1;
     }
     DEBUG_PRINT("Listening on port %s\n", port);
+
+    connection_queue_t queue;
+    if (connection_queue_init(&queue) == -1) {
+        fprintf(stderr, "connection_queue_init failed\n");
+        close(sock_fd);
+        return 1;
+    }
+
+    // Create a thread pool
+    // First block all signals in the main thread, so that the worker threads
+    // inherit this mask
+    sigset_t new, old;
+    sigfillset(&new);
+    if (sigprocmask(SIG_SETMASK, &new, &old) == -1) {
+        perror("sigprocmask");
+        connection_queue_free(&queue);
+        close(sock_fd);
+        return 1;
+    }
+    DEBUG_PRINT("All signals blocked in main thread\n");
+
+    pthread_t threads[N_THREADS];
+    int rst;
+    for (int i = 0; i < N_THREADS; i++) {
+        if ((rst = pthread_create(&threads[i], NULL, work, &queue)) != 0) {
+            fprintf(stderr, "pthread_create: %s\n", strerror(rst));
+            connection_queue_shutdown(&queue);
+            for (int j = 0; j < i; j++)
+                pthread_join(threads[j], NULL);
+            connection_queue_free(&queue);
+            close(sock_fd);
+            return 1;
+        }
+    }
+    DEBUG_PRINT("%d worker threads created\n", N_THREADS);
+
+    // Restore the original signal mask
+    if (sigprocmask(SIG_SETMASK, &old, NULL) == -1) {
+        perror("sigprocmask");
+        connection_queue_shutdown(&queue);
+        for (int i = 0; i < N_THREADS; i++)
+            pthread_join(threads[i], NULL);
+        connection_queue_free(&queue);
+        close(sock_fd);
+        return 1;
+    }
+    DEBUG_PRINT("Original signal mask restored\n");
 
     // Main loop
     while (keep_going) {
@@ -121,37 +208,18 @@ int main(int argc, char **argv) {
         }
         DEBUG_PRINT("Connection accepted\n");
 
-        char resource_name[256];
-        if (read_http_request(client_fd, resource_name) == -1) {
+        if (connection_queue_enqueue(&queue, client_fd) == -1) {
             if (errno != EINTR)
-                fprintf(stderr, "read_http_request failed\n");
+                fprintf(stderr, "connection_queue_enqueue failed\n");
             close(client_fd);
             continue;
         }
-
-        char *resource_path =
-            malloc(strlen(serve_dir) + strlen(resource_name) + 2);
-        if (resource_path == NULL) {
-            if (errno != EINTR)
-                perror("malloc");
-            close(client_fd);
-            continue;
-        }
-        sprintf(resource_path, "%s/%s", serve_dir, resource_name);
-        DEBUG_PRINT("Resource path: %s\n", resource_path);
-
-        if (write_http_response(client_fd, resource_path) == -1) {
-            if (errno != EINTR)
-                fprintf(stderr, "write_http_response failed\n");
-            free(resource_path);
-            close(client_fd);
-            continue;
-        }
-
-        free(resource_path);
-        close(client_fd);
     }
 
+    connection_queue_shutdown(&queue);
+    for (int i = 0; i < N_THREADS; i++)
+        pthread_join(threads[i], NULL);
+    connection_queue_free(&queue);
     close(sock_fd);
     return 0;
 }

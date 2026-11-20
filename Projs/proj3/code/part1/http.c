@@ -66,10 +66,12 @@ int read_http_request(int fd, char *resource_name) {
 
     // Parse the request lines.
     // Need only the first line. Discard the rest.
-    char *line = strtok(buf, "\r\n"), *method, *resource, *version;
-    if ((method = strtok(line, " ")) == NULL ||
-        (resource = strtok(NULL, " ")) == NULL ||
-        (version = strtok(NULL, " ")) == NULL) {
+    char *saveptr = NULL;
+    char *line = strtok_r(buf, "\r\n", &saveptr), *method, *resource, *version;
+    saveptr = NULL;
+    if ((method = strtok_r(line, " ", &saveptr)) == NULL ||
+        (resource = strtok_r(NULL, " ", &saveptr)) == NULL ||
+        (version = strtok_r(NULL, " ", &saveptr)) == NULL) {
         fprintf(stderr, "invalid request line\n");
         return -1;
     }

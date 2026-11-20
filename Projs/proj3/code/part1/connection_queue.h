@@ -16,6 +16,9 @@ typedef struct {
     int write_idx;
     int shutdown;
     // TODO Add necessary thread synchronization primitives to this struct
+    pthread_mutex_t lock;
+    pthread_cond_t not_empty;
+    pthread_cond_t not_full;
 } connection_queue_t;
 
 /*
@@ -60,4 +63,4 @@ int connection_queue_shutdown(connection_queue_t *queue);
  */
 int connection_queue_free(connection_queue_t *queue);
 
-#endif    // CONNECTION_QUEUE_H
+#endif // CONNECTION_QUEUE_H

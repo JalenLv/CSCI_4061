@@ -15,7 +15,9 @@ class ConnectionQueue:
         self.elements = collections.deque()
         self.shutdown = False
         self.capacity = capacity
-        # TODO Add the necessary thread synchronization primitives
+        self.lock = threading.Lock()
+        self.not_full = threading.Condition(self.lock)
+        self.not_empty = threading.Condition(self.lock)
 
     # Add a new socket to the queue
     # This should block the calling thread if the number of elements in the
@@ -26,7 +28,13 @@ class ConnectionQueue:
     # Raises ShutDownException if the queue was shut down while the calling thread
     # was in the middle of this operation.
     def enqueue(self, conn: socket.socket) -> None:
-        raise NotImplementedError("TODO: ConnectionQueue enqueue")
+        with self.lock:
+            while len(self.elements) >= self.capacity and not self.shutdown:
+                self.not_full.wait()
+            if self.shutdown:
+                raise ShutDownException()
+            self.elements.append(conn)
+            self.not_empty.notify()
 
     # Remove a socket from the queue
     # This should block the calling thread if the queue is empty. The thread
@@ -37,10 +45,22 @@ class ConnectionQueue:
     # Raises ShutDownException if the queue was shut down while the calling thread
     # was in the middle of this operation.
     def dequeue(self) -> socket.socket:
-        raise NotImplementedError("TODO: ConnectionQueue dequeue")
+        with self.lock:
+            while len(self.elements) == 0 and not self.shutdown:
+                self.not_empty.wait()
+            # As in Part 1, dequeues keep succeeding after a shutdown until the
+            # queue is empty, so no accepted connection is dropped
+            if len(self.elements) == 0:
+                raise ShutDownException()
+            conn = self.elements.popleft()
+            self.not_full.notify()
+            return conn
 
     # Shut down the queue
     # All threads blocking on either an enqueue or dequeue are unblocked and
     # will observe a ShutDownException.
     def shut_down(self) -> None:
-        raise NotImplementedError("TODO: ConnectionQueue shut_down")
+        with self.lock:
+            self.shutdown = True
+            self.not_full.notify_all()
+            self.not_empty.notify_all()

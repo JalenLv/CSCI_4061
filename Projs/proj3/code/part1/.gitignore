@@ -1,0 +1,7 @@
+*.o
+*.so
+http_server*
+server_files/
+
+test_results/
+downloaded_files/

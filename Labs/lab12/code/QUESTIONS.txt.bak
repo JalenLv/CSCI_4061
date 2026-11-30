@@ -1,0 +1,135 @@
+                           __________________
+
+                            LAB 12 QUESTIONS
+                           __________________
+
+Lab Instructions
+================
+
+  Follow the instructions below to experiment with topics related to
+  this lab.
+  - For sections marked QUIZ, fill in an (X) for the appropriate
+    response in this file. Use the command 'make test-quiz' to see if
+    all of your answers are correct.
+  - For sections marked CODE, complete the code indicated. Use the
+    command 'make test-code' to check if your code is complete.
+  - DO NOT CHANGE any parts of this file except the QUIZ sections as it
+    may interfere with the tests otherwise.
+  - If your 'QUESTIONS.txt' file seems corrupted, restore it by copying
+    over the 'QUESTIONS.txt.bak' backup file.
+  - When you complete the exercises, check your answers with 'make test'
+    and if all is well, create a zip file with 'make zip' and upload it
+    to Gradescope. Ensure that the autograder there reflects your local
+    results.
+  - IF YOU WORK IN A GROUP only one member needs to submit and then add
+    the names of their group.
+
+QUIZ RPC Basics
+===============
+
+  Start by studying the provided code in 'rpc_client.py' and 'rpc_server.py'.
+  This code already implements the department lookup operation, where the
+  client sends a request containing a department code, and the server responds
+  with all courses listed under this department.
+
+  If the import errors reported by VS Code annoy you, feel free to run 'make'
+  in the lab directory. This generates files that inform VS Code about the data
+  types we'll be using for RPC operations and should clear up the errors.
+
+  What is the purpose of the 'CourseCatalogStub' created at the beginning of
+  the RPC client program?
+  - ( ) The client calls the stub's methods to respond to incoming remote
+        procedure calls from other hosts.
+  - ( ) The client calls the stub's methods to send remote procedure call
+        messages to the specified RPC server.
+  - ( ) The client calls the stub's methods to serialize arguments that will
+        be used for remote procedure calls.
+  - ( ) All of the above
+
+  Why does the client code use a 'for' loop to iterate over the return value
+  of 'stub.DepartmentLookup' in the 'look_up_departments' function?
+  - ( ) This is a simpler way to perform error handling for RPC operations.
+  - ( ) The 'DepartmentLookup' RPC operation returns a fixed-size list of
+        results, and we want to iterate over all of them.
+  - ( ) The 'DepartmentLookup' RPC operation returns a "stream" of results of
+        unknown size, and we want to consume all stream elements.
+  - ( ) No particular reason, the author of the sample code is being
+        unnecessarily fancy.
+
+  How does the RPC client program determine if the server was unable to find
+  the requested department code in its 'look_up_departments' function?
+  - ( ) It checks if the 'DepartmentLookup' method returns an integer with the
+        value 404.
+  - ( ) It checks if the 'DepartmentLookup' method raises a 'grpc.NotFound'
+        exception with a 'try/except' code structure.
+  - ( ) It checks if the 'DepartmentLookup' method raises a 'KeyError'.
+  - ( ) It checks if the 'DepartmentLookup' method raises the exception
+        'grpc.RpcError' and that the exception has code
+        'grpc.StatusCode.NOT_FOUND'.
+
+  What is the purpose of the 'yield' keyword in the 'CourseCatalogServicer'
+  class 'DepartmentLookup' method?
+  - ( ) Again no particular reason, it's just code being fancy.
+  - ( ) It prompts the currently running thread to return control to Python's
+        scheduler, so that other threads have a chance to run.
+  - ( ) It ensures the method returns an iterable list of 'CourseReply' items
+        as its result.
+  - ( ) It ensures the method returns a Python generator (a lazily evaluated
+        sequence of elements) as its result.
+
+  What is the general layout of the data structure stored in the 'courses' field
+  of the `CourseCatalogServicer' class?
+  - ( ) It is a list of dictionaries, with each element giving the details about
+        a particular course.
+  - ( ) It is a dictionary where the keys are department codes (e.g., 'CSCI')
+        and the values are lists of all the courses in that department, with
+        each course represented by a dictionary.
+  - ( ) It is a sequence of nested dictionaries. The top-level keys are
+        department codes and the second-level keys are course numbers
+        represented as strings (e.g., "4061").
+  - ( ) None of the above.
+
+  According to the 'course_catalog.proto' file, how is the course number
+  represented in a 'CourseRequest' message?
+  - ( ) As a string
+  - ( ) As a signed integer
+  - ( ) As a 64-byte unsigned integer
+  - ( ) As a 32-byte unsigned integer
+
+
+CODE Complete RPC Client and Server
+===================================
+
+  Your task is to complete the code in the RPC client and server programs so
+  that the course lookup operation completes successfully.
+
+  The client sends a 'CourseRequest' message containing both a department code
+  and a course number. The server responds either with a single 'CourseReply'
+  message or with an error indicating that the specified course was not found.
+
+  Some Hints:
+
+  1. This operation is very similar to the department lookup operation, and you
+     can reuse a lot of the code provided for that operation.
+  2. Unlike a department lookup, the server will respond with only a single
+     'CourseReply' message. This makes things much simpler. The server function
+     can just return a single course reply, and the client can use the return
+     value of its stub function directly rather than iterating over the result.
+  3. Be careful about the data type representing the course number in the RPC
+     request versus the server's representation of its course catalog. You may
+     need to perform conversions between string and integer data types.
+
+  The test for the client and server is basically a shell session that takes
+  the following steps:
+
+  1. Launches the RPC server program
+  2, Waits for a short delay to give the server time to complete its startup
+  3. Runs the RPC client program
+      a. The client first looks up all courses under several departments. This
+         involves only code that has already been provided to you.
+      b. Next, the client attempts to look up several specific courses. You
+         will need to add code to make this work.
+  4. Terminates the RPC server program
+
+  Expect to see successful output from step 3a  but a failure involving step 3b
+  until you complete the client/sever implementation.

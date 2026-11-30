@@ -1,0 +1,29 @@
+// Author: John Kolb <jhkolb@umn.edu>
+// SPDX License Identifier: GPL-3.0-or-later
+syntax = "proto3";
+
+package course_catalog;
+
+service CourseCatalog {
+  rpc CourseLookup (CourseRequest) returns (CourseReply) {}
+  rpc DepartmentLookup (DepartmentRequest) returns (stream CourseReply) {}
+}
+
+message CourseRequest {
+  string department_code = 1;
+  uint32 number = 2;
+}
+
+message DepartmentRequest {
+  string department_code = 1;
+}
+
+message CourseReply {
+  uint32 number = 1;
+  string department_code = 2;
+  string department_name = 3;
+  string name = 4;
+  uint64 id = 5;
+  uint32 enrolled = 6;
+  uint32 capacity = 7;
+}

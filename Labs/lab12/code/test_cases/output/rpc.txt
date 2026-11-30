@@ -1,0 +1,220 @@
+$ (python3 rpc_server.py &)
+$ sleep 1
+$ python3 rpc_client.py
+number: 1271
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Calculus I"
+id: 462117545
+enrolled: 190
+capacity: 204
+
+number: 1272
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Calculus II"
+id: 944435578
+enrolled: 175
+capacity: 188
+
+number: 2142
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Elementary Linear Algebra"
+id: 630923570
+enrolled: 84
+capacity: 96
+
+number: 2243
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Linear Algebra and Differential Equations"
+id: 209129128
+enrolled: 162
+capacity: 178
+
+number: 2263
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Multivariable Calculus"
+id: 188750160
+enrolled: 141
+capacity: 155
+
+number: 4065
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Theory of Interest"
+id: 536350636
+enrolled: 59
+capacity: 71
+
+number: 4242
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Applied Linear Algebra"
+id: 784358126
+enrolled: 132
+capacity: 145
+
+number: 4281
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Introduction to Modern Algebra"
+id: 679370413
+enrolled: 71
+capacity: 82
+
+number: 4512
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Differential Equations with Applications"
+id: 708953837
+enrolled: 105
+capacity: 116
+
+number: 4603
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Advanced Calculus I"
+id: 624797258
+enrolled: 68
+capacity: 79
+
+number: 4707
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Introduction to Combinatorics and Graph Theory"
+id: 642471909
+enrolled: 86
+capacity: 99
+
+number: 1061
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Chemical Principles I"
+id: 897140037
+enrolled: 142
+capacity: 155
+
+number: 1062
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Chemical Principles II"
+id: 237953119
+enrolled: 115
+capacity: 128
+
+number: 2301
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Organic Chemistry I"
+id: 550422510
+enrolled: 188
+capacity: 201
+
+number: 2303
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Organic Chemistry II"
+id: 227218660
+enrolled: 92
+capacity: 105
+
+number: 4201
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Materials Chemistry"
+id: 127766423
+enrolled: 67
+capacity: 81
+
+number: 4221
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Introduction to Polymer Chemistry"
+id: 466173601
+enrolled: 54
+capacity: 60
+
+number: 4321
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Organic Synthesis"
+id: 854545563
+enrolled: 78
+capacity: 91
+
+Department PHYS not found
+
+Looking up CSCI 4061...
+number: 4061
+department_code: "CSCI"
+department_name: "Computer Science and Engineering"
+name: "Introduction to Operating Systems"
+id: 998057159
+enrolled: 165
+capacity: 172
+
+Looking up CSCI 1113...
+number: 1113
+department_code: "CSCI"
+department_name: "Computer Science and Engineering"
+name: "Introduction to C/C++ Programming for Scientists and Engineers"
+id: 633983232
+enrolled: 133
+capacity: 140
+
+Looking up CHEM 2303...
+number: 2303
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Organic Chemistry II"
+id: 227218660
+enrolled: 92
+capacity: 105
+
+Looking up CHEM 1031...
+Course not found
+
+Looking up CSCI 5304...
+number: 5304
+department_code: "CSCI"
+department_name: "Computer Science and Engineering"
+name: "Computational Aspects of Matrix Theory"
+id: 288985310
+enrolled: 69
+capacity: 75
+
+Looking up MATH 2263...
+number: 2263
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Multivariable Calculus"
+id: 188750160
+enrolled: 141
+capacity: 155
+
+Looking up CHEM 4321...
+number: 4321
+department_code: "CHEM"
+department_name: "Chemistry"
+name: "Organic Synthesis"
+id: 854545563
+enrolled: 78
+capacity: 91
+
+Looking up CHEM 4707...
+Course not found
+
+Looking up MATH 4707...
+number: 4707
+department_code: "MATH"
+department_name: "Mathematics"
+name: "Introduction to Combinatorics and Graph Theory"
+id: 642471909
+enrolled: 86
+capacity: 99
+$ pkill -f "python3 rpc_server.py"
+$ exit
+exit

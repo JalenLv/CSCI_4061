@@ -1,0 +1,383 @@
+{
+    "CHEM": {
+        "name": "Chemistry",
+        "courses": {
+            "1061": {
+                "name": "Chemical Principles I",
+                "enrolled": 142,
+                "capacity": 155,
+                "id": 897140037
+            },
+            "1062": {
+                "name": "Chemical Principles II",
+                "enrolled": 115,
+                "capacity": 128,
+                "id": 237953119
+            },
+            "2301": {
+                "name": "Organic Chemistry I",
+                "enrolled": 188,
+                "capacity": 201,
+                "id": 550422510
+            },
+            "2303": {
+                "name": "Organic Chemistry II",
+                "enrolled": 92,
+                "capacity": 105,
+                "id": 227218660
+            },
+            "4201": {
+                "name": "Materials Chemistry",
+                "enrolled": 67,
+                "capacity": 81,
+                "id": 127766423
+            },
+            "4221": {
+                "name": "Introduction to Polymer Chemistry",
+                "enrolled": 54,
+                "capacity": 60,
+                "id": 466173601
+            },
+            "4321": {
+                "name": "Organic Synthesis",
+                "enrolled": 78,
+                "capacity": 91,
+                "id": 854545563
+            }
+        }
+    },
+    "CSCI": {
+        "name": "Computer Science and Engineering",
+        "courses": {
+            "1103": {
+                "name": "Introduction to Computer Programming in Java",
+                "enrolled": 160,
+                "capacity": 175,
+                "id": 195204000
+            },
+            "1113": {
+                "name": "Introduction to C/C++ Programming for Scientists and Engineers",
+                "enrolled": 133,
+                "capacity": 140,
+                "id": 633983232
+            },
+            "1115": {
+                "name": "Exploring Computer Science Exercises in C++",
+                "enrolled": 89,
+                "capacity": 95,
+                "id": 119500808
+            },
+            "1133": {
+                "name": "Introduction to Computing and Programming Concepts",
+                "enrolled": 195,
+                "capacity": 210,
+                "id": 240514641
+            },
+            "1135": {
+                "name": "Exploring Computer Science Exercises in Python",
+                "enrolled": 73,
+                "capacity": 85,
+                "id": 843075589
+            },
+            "1933": {
+                "name": "Introduction to Algorithms and Data Structures",
+                "enrolled": 178,
+                "capacity": 190,
+                "id": 934321090
+            },
+            "2011": {
+                "name": "Discrete Structures of Computer Science",
+                "enrolled": 121,
+                "capacity": 139,
+                "id": 914182756
+            },
+            "2021": {
+                "name": "Machine Architecture and Organization",
+                "enrolled": 150,
+                "capacity": 162,
+                "id": 151205554
+            },
+            "2033": {
+                "name": "Elementary Computational Linear Algebra",
+                "enrolled": 108,
+                "capacity": 118,
+                "id": 121695505
+            },
+            "2041": {
+                "name": "Advanced Programming Principles",
+                "enrolled": 134,
+                "capacity": 148,
+                "id": 857358054
+            },
+            "3003": {
+                "name": "Introduction to Computing in Biology",
+                "enrolled": 62,
+                "capacity": 70,
+                "id": 975306891
+            },
+            "3041": {
+                "name": "Introduction to Discrete Structures and Algorithms",
+                "enrolled": 110,
+                "capacity": 125,
+                "id": 660968458
+            },
+            "3061": {
+                "name": "Introduction to Computer Systems",
+                "enrolled": 145,
+                "capacity": 159,
+                "id": 492221119
+            },
+            "3081": {
+                "name": "Program Design and Development",
+                "enrolled": 127,
+                "capacity": 132,
+                "id": 116377919
+            },
+            "4011": {
+                "name": "Formal Languages and Automata Theory",
+                "enrolled": 98,
+                "capacity": 111,
+                "id": 461315343
+            },
+            "4041": {
+                "name": "Algorithms and Data Structures",
+                "enrolled": 182,
+                "capacity": 199,
+                "id": 169635915
+            },
+            "4061": {
+                "name": "Introduction to Operating Systems",
+                "enrolled": 165,
+                "capacity": 172,
+                "id": 998057159
+            },
+            "4131": {
+                "name": "Internet Programming",
+                "enrolled": 140,
+                "capacity": 158,
+                "id": 979512632
+            },
+            "4203": {
+                "name": "Computer Architecture",
+                "enrolled": 88,
+                "capacity": 103,
+                "id": 311121941
+            },
+            "4211": {
+                "name": "Introduction to Computer Networks",
+                "enrolled": 119,
+                "capacity": 130,
+                "id": 725891645
+            },
+            "4271": {
+                "name": "Development of Secure Software Systems",
+                "enrolled": 95,
+                "capacity": 100,
+                "id": 458974004
+            },
+            "4511": {
+                "name": "Introduction to Artificial Intelligence",
+                "enrolled": 172,
+                "capacity": 185,
+                "id": 156287690
+            },
+            "4611": {
+                "name": "Programming Interactive Computer Graphics and Games",
+                "enrolled": 104,
+                "capacity": 120,
+                "id": 775693315
+            },
+            "4707": {
+                "name": "Practice of Database Systems",
+                "enrolled": 156,
+                "capacity": 169,
+                "id": 778802877
+            },
+            "5103": {
+                "name": "Operating Systems",
+                "enrolled": 83,
+                "capacity": 94,
+                "id": 599341864
+            },
+            "5106": {
+                "name": "Programming Languages",
+                "enrolled": 76,
+                "capacity": 89,
+                "id": 643581072
+            },
+            "5115": {
+                "name": "User Interface Design, Implementation, and Evaluation",
+                "enrolled": 130,
+                "capacity": 141,
+                "id": 986703075
+            },
+            "5204": {
+                "name": "Advanced Computer Architecture",
+                "enrolled": 58,
+                "capacity": 72,
+                "id": 763359582
+            },
+            "5211": {
+                "name": "Data Communications and Computer Networks",
+                "enrolled": 91,
+                "capacity": 105,
+                "id": 786060804
+            },
+            "5271": {
+                "name": "Introduction to Computer Security",
+                "enrolled": 114,
+                "capacity": 126,
+                "id": 940321822
+            },
+            "5304": {
+                "name": "Computational Aspects of Matrix Theory",
+                "enrolled": 69,
+                "capacity": 75,
+                "id": 288985310
+            },
+            "5451": {
+                "name": "Introduction to Parallel Computing",
+                "enrolled": 87,
+                "capacity": 98,
+                "id": 343483309
+            },
+            "5465": {
+                "name": "Introduction to Computing for Biologists",
+                "enrolled": 52,
+                "capacity": 61,
+                "id": 138750215
+            },
+            "5511": {
+                "name": "Artificial Intelligence I",
+                "enrolled": 149,
+                "capacity": 163,
+                "id": 241993523
+            },
+            "5512": {
+                "name": "Artificial Intelligence II",
+                "enrolled": 103,
+                "capacity": 117,
+                "id": 744705633
+            },
+            "5521": {
+                "name": "Machine Learning Fundamentals",
+                "enrolled": 180,
+                "capacity": 198,
+                "id": 100283405
+            },
+            "5523": {
+                "name": "Introduction to Data Mining",
+                "enrolled": 138,
+                "capacity": 150,
+                "id": 285278956
+            },
+            "5525": {
+                "name": "Machine Learning: Analysis and Methods",
+                "enrolled": 94,
+                "capacity": 108,
+                "id": 245634674
+            },
+            "5551": {
+                "name": "Introduction to Intelligent Robotic Systems",
+                "enrolled": 77,
+                "capacity": 88,
+                "id": 143297658
+            },
+            "5561": {
+                "name": "Computer Vision",
+                "enrolled": 126,
+                "capacity": 139,
+                "id": 943632250
+            },
+            "5611": {
+                "name": "Animation and Planning in Games",
+                "enrolled": 81,
+                "capacity": 93,
+                "id": 711448156
+            },
+            "5619": {
+                "name": "Virtual Reality and 3D Interaction",
+                "enrolled": 99,
+                "capacity": 107,
+                "id": 431204161
+            },
+            "5707": {
+                "name": "Principles of Database Systems",
+                "enrolled": 112,
+                "capacity": 124,
+                "id": 107151123
+            }
+        }
+    },
+    "MATH": {
+        "name": "Mathematics",
+        "courses": {
+            "1271": {
+                "name": "Calculus I",
+                "enrolled": 190,
+                "capacity": 204,
+                "id": 462117545
+            },
+            "1272": {
+                "name": "Calculus II",
+                "enrolled": 175,
+                "capacity": 188,
+                "id": 944435578
+            },
+            "2142": {
+                "name": "Elementary Linear Algebra",
+                "enrolled": 84,
+                "capacity": 96,
+                "id": 630923570
+            },
+            "2243": {
+                "name": "Linear Algebra and Differential Equations",
+                "enrolled": 162,
+                "capacity": 178,
+                "id": 209129128
+            },
+            "2263": {
+                "name": "Multivariable Calculus",
+                "enrolled": 141,
+                "capacity": 155,
+                "id": 188750160
+            },
+            "4065": {
+                "name": "Theory of Interest",
+                "enrolled": 59,
+                "capacity": 71,
+                "id": 536350636
+            },
+            "4242": {
+                "name": "Applied Linear Algebra",
+                "enrolled": 132,
+                "capacity": 145,
+                "id": 784358126
+            },
+            "4281": {
+                "name": "Introduction to Modern Algebra",
+                "enrolled": 71,
+                "capacity": 82,
+                "id": 679370413
+            },
+            "4512": {
+                "name": "Differential Equations with Applications",
+                "enrolled": 105,
+                "capacity": 116,
+                "id": 708953837
+            },
+            "4603": {
+                "name": "Advanced Calculus I",
+                "enrolled": 68,
+                "capacity": 79,
+                "id": 624797258
+            },
+            "4707": {
+                "name": "Introduction to Combinatorics and Graph Theory",
+                "enrolled": 86,
+                "capacity": 99,
+                "id": 642471909
+            }
+        }
+    }
+}

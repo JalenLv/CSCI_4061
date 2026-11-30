@@ -1,0 +1,19 @@
+{
+    "name": "Lab 11",
+    "tests": [
+        {
+            "name": "Quiz - QUESTIONS.txt",
+            "description": "Check if the answers in QUESTIONS.txt are correct. This file must be edited so that the correct ( ) choices are replaced with (X) and no other changes are made to the file.",
+            "command": "socrates QUESTIONS.txt -c test_cases/resources/quiz_sum.json -a",
+            "output_file": "test_cases/output/quiz.txt",
+            "points": 0.5
+        },
+        {
+            "name": "Code - course_client",
+            "description": "Checks the course_client program for correct output. Should ouptut response content type, content length, and data.",
+            "command": "python3 course_client.py",
+            "output_file": "test_cases/output/course_client.txt",
+            "points": 0.5
+        }
+    ]
+}

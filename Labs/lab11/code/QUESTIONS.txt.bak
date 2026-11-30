@@ -1,0 +1,193 @@
+                           __________________
+
+                            LAB 11 QUESTIONS
+                           __________________
+
+Lab Instructions
+================
+
+  Follow the instructions below to experiment with topics related to
+  this lab.
+  - For sections marked QUIZ, fill in an (X) for the appropriate
+    response in this file. Use the command 'make test-quiz' to see if
+    all of your answers are correct.
+  - For sections marked CODE, complete the code indicated. Use the
+    command 'make test-code' to check if your code is complete.
+  - DO NOT CHANGE any parts of this file except the QUIZ sections as it
+    may interfere with the tests otherwise.
+  - If your 'QUESTIONS.txt' file seems corrupted, restore it by copying
+    over the 'QUESTIONS.txt.bak' backup file.
+  - When you complete the exercises, check your answers with 'make test'
+    and if all is well, create a zip file with 'make zip' and upload it
+    to Gradescope. Ensure that the autograder there reflects your local
+    results.
+  - IF YOU WORK IN A GROUP only one member needs to submit and then add
+    the names of their group.
+
+
+Course Catalog Server
+=====================
+
+  Web servers and HTTP are used for far more than just serving HTML pages and
+  static files. Many web services expose features to their uses via a Web API:
+  a specific set of URLs that HTTP clients target with their requests to
+  perform specific operations.
+
+  In this lab, you will interact with a simple course catalog web service.
+  Clients query the service for course information by submitting HTTP GET
+  requests to specific destinations (URLs). The server then provides the
+  information in an HTTP response.
+
+  Instead of file contents, HTTP responses in this setting now contain
+  arbitrarily structured information representing course data. It is up to the
+  client to parse this data so that it can serve some particular purpose for
+  the user (in our case, we'll just print it to the screen).
+
+  The server you will be interacting with offers course data in two formats.
+  These formats set rules for the specific sequence of bytes sent over the
+  socket from server back to client.
+
+    1. JavaScript Object Notation (JSON): A text-based format
+    2. MsgPack: A binary format
+
+  You will write your client in Python, which offers helpful libraries for
+  submitting HTTP requests and for parsing JSON or MsgPack data.
+
+  However, you will not have access to the source code of the server. It could,
+  in theory be implemented in any programming language. Instead, you write your
+  code against the server's documented API.
+
+
+Course Catalog API
+==================
+
+Single Course Lookup
+~~~~~~~~~~~~~~~~~~~~
+
+  To request information about a specific course, submit a HTTP GET request to:
+    <server_ip_address>/courses/<department_code>/<course_number>
+
+  For example, to look up information about CSCI 4061, you would do a GET
+  request against <server_ip_address>/courses/CSCI/4061.
+
+  To look up information about MATH 4707, you would do a GET request against
+  <server_ip_address>/courses/MATH/4707.
+
+  The server will then reply with either an HTTP 404 response (if the course
+  was not found) or with course information. Here is what information for CSCI
+  4061 looks like in JSON format:
+
+  ,---
+  | {
+  |   "name": "Introduction to Operating Systems",
+  |   "enrolled": 165,
+  |   "capacity": 172,
+  |   "id": 998057159
+  | }
+  `----
+
+  Python can parse (deserialize) this text into an ordinary dictionary with the
+  expected key/value pairs using its 'json' library. There is a 'msgpack'
+  library that does the same thing for MessagePack-encoded data.
+
+Department Course List Lookup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  To request information about all courses offered by a specific department,
+  submit an HTTP GET request to:
+    <server_ip_address>/courses/<department_code>
+
+  For example, a GET request to <server_ip_address>/courses/MATH might yield
+  the following JSON data:
+
+  ,----
+  | {
+  |   "name": "Mathematics",
+  |     "courses": {
+  |       "1271": {
+  |         "name": "Calculus I",
+  |         "enrolled": 190,
+  |         "capacity": 204,
+  |         "id": 462117545
+  |       },
+  |       "1272": {
+  |         "name": "Calculus II",
+  |         "enrolled": 175,
+  |         "capacity": 188,
+  |         "id": 944435578
+  |       },
+  |       "2142": {
+  |         "name": "Elementary Linear Algebra",
+  |         "enrolled": 84,
+  |         "capacity": 96,
+  |         "id": 630923570
+  |       },
+  |       ...
+  |     }
+  | }
+  `----
+
+
+QUIZ Course Catalog Client Starter Code
+=======================================
+
+  Start by reading over the code already provided to you in the file
+  'course_client.py'. All of the work to request a list of all courses from a
+  specific department is given as an example. It will be your job to complete
+  the code for requesting information about a specific course from the catalog
+  server.
+
+  The client uses Python's 'requests' library. Which function is used to submit
+  an HTTP GET request to a server?
+  - ( ) requests.submit("GET", ...)
+  - ( ) requests.post("GET", ...)
+  - ( ) http.get(...)
+  - ( ) requests.get(...)
+
+  How does an HTTP client specify the format of data it wants the server to
+  provide in an HTTP response?
+  - ( ) The client includes the format in the requested URL.
+  - ( ) The client specifies a format in the request's "Accept" header
+  - ( ) The client first sends an HTTP "Accept" request to a specific URL, and
+        then it submits a second request for the data itself.
+  - ( ) Trick question: The server gets to decide on the data format.
+
+  How does the example code check if the server replied with a 404 "Not Found"
+  error message?
+  - ( ) It checks if a certain exception is raised with an 'except' block.
+  - ( ) It checks of the server's response is empty
+  - ( ) It checks the 'status_code' field of the response object
+  - ( ) It checks the 'error' field of the response object
+
+  How does the example code check the format of the server's response data, and
+  therefore determine which Python library should be used for deserialization?
+  - ( ) The client knows the response format from the URL of the request
+  - ( ) The client checks the response's 'Content-Type' header
+  - ( ) The client checks the response's 'Content-Format' header
+  - ( ) The client checks the 'format' field of the response object
+
+  What is the standardized MIME type for msgpack-encoded data?
+  - ( ) text/msgpack
+  - ( ) application/msgpack
+  - ( ) application/x-msgpack
+  - ( ) application/vnd.msgpack
+
+
+CODE Complete course_client.py
+==============================
+
+  Complete the unfinished code in the file 'course_client.py' Specifically,
+  fill in the additional information needed for the last several calls to the
+  function 'look_up_course' at the bottom of the file and then complete the
+  implementation of 'look_up_course'.
+
+  Some Hints:
+
+  - Use 'look_up_department' as an example. You can reuse a lot of the code
+    already present in this first function.
+  - Remember that you will now be submitting a request to a different, more
+    specific, URL for this operation.
+  - Use the 'json' or 'msgpack' library as appropriate to deserialize the data
+    provided by the server. Either way, you'll end up with a Python dictionary.
+  - Add 'print' operations to output course information to the screen in the
+    format expected by the tests.

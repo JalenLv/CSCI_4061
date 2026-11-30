@@ -1,0 +1,31 @@
+Error: Department PHYS not found
+Received response of type 'application/json' with 4245 bytes
+CSCI Department listing contains 43 courses
+Received response of type 'application/vnd.msgpack' with 3305 bytes
+CSCI Department listing contains 43 courses
+
+Received response of type 'application/json' with 90 bytes
+CSCI 4061
+ID: 998057159
+Name: Introduction to Operating Systems
+Enrolled: 165
+Capacity: 172
+Received response of type 'application/vnd.msgpack' with 71 bytes
+CSCI 4061
+ID: 998057159
+Name: Introduction to Operating Systems
+Enrolled: 165
+Capacity: 172
+Received response of type 'application/json' with 101 bytes
+MATH 4707
+ID: 642471909
+Name: Introduction to Combinatorics and Graph Theory
+Enrolled: 86
+Capacity: 99
+Received response of type 'application/vnd.msgpack' with 82 bytes
+MATH 4707
+ID: 642471909
+Name: Introduction to Combinatorics and Graph Theory
+Enrolled: 86
+Capacity: 99
+Error: Course CHEM 4707 not found

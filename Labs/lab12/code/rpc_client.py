@@ -41,10 +41,21 @@ def look_up_courses(stub: course_catalog_pb2_grpc.CourseCatalogStub) -> None:
         print(f"Looking up {department_code} {course_number}...")
 
         # TODO Build request message
+        course_request = course_catalog_pb2.CourseRequest(
+            department_code=department_code, number=course_number
+        )
 
         # TODO Call remote procedure and output result
         # Don't forget to handle the case where the server can't find the requested course
-        raise NotImplementedError
+        try:
+            course_listing = stub.CourseLookup(course_request)
+            print(course_listing)
+        except grpc.RpcError as e:
+            error_code = e.code()
+            if error_code == grpc.StatusCode.NOT_FOUND:
+                print("Course not found\n")
+            else:
+                print(f"RPC request failed: {error_code}")
 
 
 if __name__ == "__main__":

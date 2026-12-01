@@ -46,7 +46,29 @@ class CourseCatalogServicer(course_catalog_pb2_grpc.CourseCatalogServicer):
     def CourseLookup(
         self, request: course_catalog_pb2.CourseRequest, context: grpc.ServicerContext
     ) -> course_catalog_pb2.CourseReply:
-        raise NotImplementedError
+        department_listing = self.courses.get(request.department_code)
+        if department_listing is None:
+            context.abort(
+                grpc.StatusCode.NOT_FOUND,
+                f"Department {request.department_code} not found",
+            )
+
+        course_listing = department_listing.get("courses").get(str(request.number))
+        if course_listing is None:
+            context.abort(
+                grpc.StatusCode.NOT_FOUND,
+                f"Course {request.department_code} {request.number} not found",
+            )
+
+        return course_catalog_pb2.CourseReply(
+            number=request.number,
+            department_code=request.department_code,
+            department_name=department_listing["name"],
+            name=course_listing["name"],
+            id=course_listing["id"],
+            enrolled=course_listing["enrolled"],
+            capacity=course_listing["capacity"],
+        )
 
 
 if __name__ == "__main__":

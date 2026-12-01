@@ -40,7 +40,7 @@ QUIZ RPC Basics
   the RPC client program?
   - ( ) The client calls the stub's methods to respond to incoming remote
         procedure calls from other hosts.
-  - ( ) The client calls the stub's methods to send remote procedure call
+  - (X) The client calls the stub's methods to send remote procedure call
         messages to the specified RPC server.
   - ( ) The client calls the stub's methods to serialize arguments that will
         be used for remote procedure calls.
@@ -51,7 +51,7 @@ QUIZ RPC Basics
   - ( ) This is a simpler way to perform error handling for RPC operations.
   - ( ) The 'DepartmentLookup' RPC operation returns a fixed-size list of
         results, and we want to iterate over all of them.
-  - ( ) The 'DepartmentLookup' RPC operation returns a "stream" of results of
+  - (X) The 'DepartmentLookup' RPC operation returns a "stream" of results of
         unknown size, and we want to consume all stream elements.
   - ( ) No particular reason, the author of the sample code is being
         unnecessarily fancy.
@@ -63,7 +63,7 @@ QUIZ RPC Basics
   - ( ) It checks if the 'DepartmentLookup' method raises a 'grpc.NotFound'
         exception with a 'try/except' code structure.
   - ( ) It checks if the 'DepartmentLookup' method raises a 'KeyError'.
-  - ( ) It checks if the 'DepartmentLookup' method raises the exception
+  - (X) It checks if the 'DepartmentLookup' method raises the exception
         'grpc.RpcError' and that the exception has code
         'grpc.StatusCode.NOT_FOUND'.
 
@@ -74,7 +74,7 @@ QUIZ RPC Basics
         scheduler, so that other threads have a chance to run.
   - ( ) It ensures the method returns an iterable list of 'CourseReply' items
         as its result.
-  - ( ) It ensures the method returns a Python generator (a lazily evaluated
+  - (X) It ensures the method returns a Python generator (a lazily evaluated
         sequence of elements) as its result.
 
   What is the general layout of the data structure stored in the 'courses' field
@@ -84,7 +84,7 @@ QUIZ RPC Basics
   - ( ) It is a dictionary where the keys are department codes (e.g., 'CSCI')
         and the values are lists of all the courses in that department, with
         each course represented by a dictionary.
-  - ( ) It is a sequence of nested dictionaries. The top-level keys are
+  - (X) It is a sequence of nested dictionaries. The top-level keys are
         department codes and the second-level keys are course numbers
         represented as strings (e.g., "4061").
   - ( ) None of the above.
@@ -94,7 +94,7 @@ QUIZ RPC Basics
   - ( ) As a string
   - ( ) As a signed integer
   - ( ) As a 64-byte unsigned integer
-  - ( ) As a 32-byte unsigned integer
+  - (X) As a 32-byte unsigned integer
 
 
 CODE Complete RPC Client and Server

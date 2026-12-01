@@ -152,7 +152,7 @@ Each lab has a QUIZ and a CODE part; `make zip` builds the Gradescope upload.
 | proj1 | `swish`, a job-control shell: `cd`/`pwd`, `fork`/`exec`, `<` `>` `>>`, process groups, `fg`/`bg`/`wait-for`/`wait-all` | Fri 10/02 11:59pm (Gradescope) | `Projs/proj1/claudes-impl/NOTES.md` |
 | proj2 | `part1/`: `\|` pipelines for `swish` (`pipe()`, `dup2()`, a provided `run_command()`). `part2/`: parallel Hadamard product three ways (pipe, shared memory, threads) as a Python C extension | Fri 10/30 11:59pm (Gradescope); quiz Fri 10/16 | `Projs/proj2/claudes-impl/NOTES.md` |
 | proj3 | `part1/`: multi-threaded HTTP server in C (sockets, a thread pool over a bounded queue, `SIGINT` shutdown, TSAN). `part2/`: the same in Python | Fri 11/20 11:59pm (Gradescope); quiz Fri 11/06 | `Projs/proj3/claudes-impl/NOTES.md` |
-| proj4 | Federated learning in Python over gRPC: a coordinator and workers (register, train, shutdown), shard assignment, then deadlines, quorum, failover and rejoin | Fri 12/11 11:59pm (Gradescope); quiz Wed 12/02 | — |
+| proj4 | Federated learning in Python over gRPC: a coordinator and workers (register, train, shutdown), shard assignment, then deadlines, quorum, failover and rejoin | Fri 12/11 11:59pm (Gradescope); quiz Wed 12/02 | `Projs/proj4/claudes-impl/NOTES.md` |
 
 ## Weekly quizzes
 

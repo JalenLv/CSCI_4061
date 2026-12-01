@@ -1,0 +1,11 @@
+Worker 1 started
+Round 1: Training on shards [0] (100 samples)
+Round 2: Training on shards [0] (100 samples)
+Round 3: Training on shards [0] (100 samples)
+Round 4: Training on shards [0, 2] (200 samples)
+Round 5: Training on shards [0] (100 samples)
+Round 6: Training on shards [0] (100 samples)
+FAULT: Training is slow, will take 3.0 seconds
+Round 6: Deadline passed, discarding update
+Round 7: Training on shards [0] (100 samples)
+Worker 1 shutting down

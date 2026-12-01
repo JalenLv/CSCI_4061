@@ -1,0 +1,14 @@
+Coordinator started, waiting for 3 workers
+Worker 1 registered with shards [0, 1, 2, 3, 4, 5]
+Worker 2 registered with shards [0, 1, 2, 6, 7]
+Worker 3 registered with shards [3, 4, 5, 6, 7]
+Round 1: Assignment {1: [0, 2, 5], 2: [1, 6, 7], 3: [3, 4]}
+Round 1: Worker 3 is down
+Round 1: 2 updates, accuracy 0.6167, loss 1.128
+Round 2: Assignment {1: [0, 2, 3, 4, 5], 2: [1, 6, 7]}
+Round 2: 2 updates, accuracy 0.8333, loss 0.610
+Round 3: Assignment {1: [0, 2, 3, 4, 5], 2: [1, 6, 7]}
+Round 3: 2 updates, accuracy 0.8567, loss 0.499
+Round 4: Assignment {1: [0, 2, 3, 4, 5], 2: [1, 6, 7]}
+Round 4: 2 updates, accuracy 0.8700, loss 0.448
+Coordinator shutting down

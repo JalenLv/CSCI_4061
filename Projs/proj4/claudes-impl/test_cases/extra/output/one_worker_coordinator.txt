@@ -1,0 +1,7 @@
+Coordinator started, waiting for 1 workers
+Worker 1 registered with shards [0, 1, 2, 3, 4, 5, 6, 7]
+Round 1: Assignment {1: [0, 1, 2, 3, 4, 5, 6, 7]}
+Round 1: 1 updates, accuracy 0.7967, loss 0.689
+Round 2: Assignment {1: [0, 1, 2, 3, 4, 5, 6, 7]}
+Round 2: 1 updates, accuracy 0.8467, loss 0.505
+Coordinator shutting down

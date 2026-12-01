@@ -1,0 +1,11 @@
+Worker 3 started
+Round 1: Training on shards [4, 6] (200 samples)
+FAULT: Worker is down in round 2, rejecting Train request
+Round 3: Ping received
+Round 3: Training on shards [4, 6] (200 samples)
+FAULT: Worker is down in round 4, rejecting Train request
+FAULT: Worker is down in round 5, rejecting Ping request
+Round 6: Ping received
+Round 6: Training on shards [4, 6] (200 samples)
+Round 7: Training on shards [4, 6] (200 samples)
+Worker 3 shutting down

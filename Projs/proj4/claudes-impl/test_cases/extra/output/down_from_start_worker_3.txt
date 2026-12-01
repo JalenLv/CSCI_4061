@@ -1,0 +1,6 @@
+Worker 3 started
+FAULT: Worker is down in round 1, rejecting Train request
+FAULT: Worker is down in round 2, rejecting Ping request
+FAULT: Worker is down in round 3, rejecting Ping request
+FAULT: Worker is down in round 4, rejecting Ping request
+Worker 3 shutting down

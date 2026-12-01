@@ -1,0 +1,4 @@
+Round 1 reply: 200 samples, 650 weights
+Round 2 reply: 100 samples, 650 weights
+Replies finished in this order: round 1, round 2
+Shutdown succeeded

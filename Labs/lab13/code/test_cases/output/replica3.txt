@@ -1,0 +1,19 @@
+Received vote request. Key = United States. Value = Washington, D.C.
+Voting to commit
+Received decision result. Commit = True
+Committing transaction
+Data = {'United States': 'Washington, D.C.'}
+Received vote request. Key = Canada. Value = Ottawa
+Voting to commit
+Received decision result. Commit = True
+Committing transaction
+Data = {'United States': 'Washington, D.C.', 'Canada': 'Ottawa'}
+Received vote request. Key = Egypt. Value = Cairo
+Voting to abort
+Received decision result. Commit = False
+Aborting transaction
+Received vote request. Key = Japan. Value = Tokyo
+Voting to commit
+Received decision result. Commit = True
+Committing transaction
+Data = {'United States': 'Washington, D.C.', 'Canada': 'Ottawa', 'Japan': 'Tokyo'}

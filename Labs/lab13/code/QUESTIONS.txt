@@ -1,0 +1,162 @@
+                           __________________
+
+                            LAB 13 QUESTIONS
+                           __________________
+
+Lab Instructions
+================
+
+  Follow the instructions below to experiment with topics related to
+  this lab.
+  - For sections marked QUIZ, fill in an (X) for the appropriate
+    response in this file. Use the command 'make test-quiz' to see if
+    all of your answers are correct.
+  - For sections marked CODE, complete the code indicated. Use the
+    command 'make test-code' to check if your code is complete.
+  - DO NOT CHANGE any parts of this file except the QUIZ sections as it
+    may interfere with the tests otherwise.
+  - If your 'QUESTIONS.txt' file seems corrupted, restore it by copying
+    over the 'QUESTIONS.txt.bak' backup file.
+  - When you complete the exercises, check your answers with 'make test'
+    and if all is well, create a zip file with 'make zip' and upload it
+    to Gradescope. Ensure that the autograder there reflects your local
+    results.
+  - IF YOU WORK IN A GROUP only one member needs to submit and then add
+    the names of their group.
+
+Two-Phase Commit Overview
+=========================
+
+  First, a very brief summary of the two-phase commit algorithm:
+
+  1. The coordinator sends out 'PREPARE' messages to all participating nodes.
+  2. The participants reply with either 'COMMIT' or 'ABORT'.
+  3. The coordinator collects all votes. If all participants voted to commit,
+     it sends out a 'COMMIT' message to everyone. Otherwise, the coordinator
+     sends out an 'ABORT' message.
+
+
+  Start by reviewing the code already provided to you in 'participant.py' and
+  'coordinator.py'. All of the 2PC participant logic is given to you. The
+  initial setup code for the coordinator is also provided, but you'll have to
+  fill in code to complete the coordinator implementation.
+
+  If the import errors reported by VS Code annoy you, feel free to run 'make'
+  in the lab directory. This generates files that inform VS Code about the data
+  types we'll be using for RPC operations and should clear up the errors.
+
+  The system you are completing is a basic replicated key/value store. The
+  system's goal is to have all replicas agree exactly on the current set of
+  keys and the values they map to. There is no partitioning for better
+  scalability, but this kind of system features a high degree of fault
+  tolerance. Only one replica needs to be available to respond to key lookup
+  requests.
+
+  The implementation makes a few important simplifying assumptions. You should
+  think about how the implementation would need to change if any of these
+  assumptions were no longer true.
+
+  1. Both keys and values are represented as strings
+  2. Neither the coordinator nor any participant crashes during execution of
+     the 2PC algorithm.
+  3. All RPC messages are delivered reliably, i.e., no messages are lost.
+  4. There can be only one update (transaction) in progress at a time. The
+     current transaction must be either committed or aborted before starting
+     the next transaction.
+  5. The coordinator communicates with one participant at a time, rather than
+     sending messages in batches to all participants and collecting the results
+     asynchronously.
+
+QUIZ Provided Code
+==================
+
+  Read over the code provided in 'participant.py' and 'coordinator.py' and the
+  protocol buffers definitions in 'two_phase_commit.proto' to prepare for the
+  quiz below.
+
+  The 2PC participant logic tracks whether it is awaiting the start of a new
+  transaction or how it voted while waiting for transaction confirmation from
+  the coordinator. How is this represented in the code?
+  - ( ) As a string
+  - ( ) As an enumerated type
+  - ( ) As an integer
+  - ( ) As a boolean
+
+  Why are the 'pending_key' and 'pending_value' fields needed in the 2PC
+  participant class?
+  - ( ) The proposed new key and value are sent for the 'TransactionVote'
+        operation and need to be saved for a later 'RecordDecision' operation.
+  - ( ) We can't update the participant's data store to reflect the new key
+        and value mapping until we get confirmation of a commit.
+  - ( ) Both of the above
+  - ( ) None of the above
+
+  How are the 'commit' and 'abort' outcomes represented, both in the
+  'VoteReply' message sent by participants and in the 'DecisionNotification'
+  message sent by the coordinator?
+  - ( ) As a string
+  - ( ) As an enumerated type
+  - ( ) As an integer
+  - ( ) As a boolean
+
+  The coordinator has to create one grpc channel for each of the 2PC
+  participants. How does it ensure these channels are properly closed?
+  - ( ) Trick question: The starter code is a poor example of proper systems
+        programming and does not ensure this.
+  - ( ) The coordinator uses 'try' and 'finally' to guarantee that all channels
+        are closed for either success or a failure case.
+  - ( ) The coordinator uses each channel inside of its own 'with' block.
+  - ( ) The coordinator uses an 'ExitStack' from the 'contextlib' module.
+
+  What values are used for transaction IDs in this system?
+  - ( ) The values are randomly generated
+  - ( ) The coordinator uses 'enumerate', so the IDs are 0, 1, 2, ...
+  - ( ) The coordinator uses the hard-coded values 4, 8, 15, 16, 23, and 42
+  - ( ) The coordinator uses the hard-coded values 4061, 4062, and 4063
+
+CODE Complete the Coordinator
+=============================
+
+  Complete the implementation of the 'execute_update' function in the Python
+  code for the coordinator. This function takes in the following arguments:
+
+  1. A list of stub objects, which you will need to invoke remote
+     procedures on each of the 2PC participant nodes
+  2. A transaction ID
+  3. A new key to add to the replicated key/value store
+  4. The value corresponding to the new key, also to be added to the store
+
+  This function needs to implement the real logic of the two-phase commit
+  algorithm, where votes are collected from each participant and the
+  transaction (pending update) is only applied if the participants unanimously
+  vote to commit the transaction.
+
+  Your code should follow this rough sequence of steps:
+
+  1. Iterate through each of the 2PC participants, and invoke its
+     'TransactionVote' remote procedure. You'll need to create a 'VoteRequest'
+     message.
+  2. Wait to get a reply from the participant.
+      a. If the vote is to commit, move on to the next participant.
+      b. If the vote is to abort, inform this participant and all participants
+         who previously submitted votes that they should abort this transaction
+         using a 'DecisionAnnouncement' message and the 'RecordDecision' remote
+         procedure.
+      c. Stop here and *do not* continue to solicit votes from the remaining
+         participants.
+  3. If all participants vote to commit, confirm that the transaction should be
+     committed by looping over each participant and invoking its
+     'RecordDecision' remote procedure.
+
+  You may have noticed that the way each participant votes is hard-coded. This
+  is for testing purposes. Make sure your coordinator respects these votes to
+  determine which transactions are committed or aborted.
+
+  The test code will start up each participant in a separate Python process,
+  then run the coordinator, then stop each participant and checks its output.
+  The participants record each vote request they receive, how they vote,
+  and how their replica of the distributed key/value store changes with
+  each transaction.
+
+  You'll need to be sure each participant gets the correct sequence of messages
+  to pass the test.

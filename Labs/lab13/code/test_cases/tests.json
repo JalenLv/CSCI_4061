@@ -1,0 +1,104 @@
+{
+    "name": "Lab 12",
+    "tests": [
+        {
+            "name": "Quiz - QUESTIONS.txt",
+            "description": "Check if the answers in QUESTIONS.txt are correct. This file must be edited so that the correct ( ) choices are replaced with (X) and no other changes are made to the file.",
+            "command": "socrates QUESTIONS.txt -c test_cases/resources/quiz_sum.json -a",
+            "output_file": "test_cases/output/quiz.txt",
+            "points": 0.5
+        },
+        {
+            "name": "Code - Two-Phase Commit",
+            "type": "sequence",
+            "description": "Checks the output of the three replicas participating in the 2PC algorithm.",
+            "points": 0.5,
+            "tests": [
+                {
+                    "name": "Replica 1",
+                    "description": "Execute first replica and 2PC participant",
+                    "command": "python3 participant.py 4061",
+                    "output_file": "test_cases/output/replica1.txt"
+                },
+                {
+                    "name": "Replica 2",
+                    "description": "Execute second replica and 2PC participant",
+                    "command": "python3 participant.py 4062",
+                    "output_file": "test_cases/output/replica2.txt"
+                },
+                {
+                    "name": "Replica 3",
+                    "description": "Execute third replica and 2PC participant",
+                    "command": "python3 participant.py 4063",
+                    "output_file": "test_cases/output/replica3.txt"
+                },
+                {
+                    "name": "Delay",
+                    "description": "Wait for a short delay to give 2PC participants time to start",
+                    "command": "sleep 1",
+                    "output_file": "test_cases/output/empty.txt"
+                },
+                {
+                    "name": "Coordinator",
+                    "description": "Execute the 2PC coordinator program",
+                    "command": "python3 coordinator.py",
+                    "output_file": "test_cases/output/empty.txt"
+                },
+                {
+                    "name": "Signal Replicas",
+                    "description": "Send SIGINT to all replicas/2PC participants",
+                    "command": "pkill -INT -f participant.py",
+                    "output_file": "test_cases/output/empty.txt"
+                }
+            ],
+            "steps": [
+                [
+                    {
+                        "target": "Replica 1",
+                        "type": "start"
+                    },
+                    {
+                        "target": "Replica 2",
+                        "type": "start"
+                    },
+                    {
+                        "target": "Replica 3",
+                        "type": "start"
+                    }
+                ],
+                [
+                    {
+                        "target": "Delay",
+                        "type": "run"
+                    }
+                ],
+                [
+                    {
+                        "target": "Coordinator",
+                        "type": "run"
+                    }
+                ],
+                [
+                    {
+                        "target": "Signal Replicas",
+                        "type": "run"
+                    }
+                ],
+                [
+                    {
+                        "target": "Replica 1",
+                        "type": "finish"
+                    },
+                    {
+                        "target": "Replica 2",
+                        "type": "finish"
+                    },
+                    {
+                        "target": "Replica 3",
+                        "type": "finish"
+                    }
+                ]
+            ]
+        }
+    ]
+}

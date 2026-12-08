@@ -1,0 +1,28 @@
+// Author: John Kolb <jhkolb@umn.edu>
+// SPDX License Identifier: GPL-3.0-or-later
+syntax = "proto3";
+
+package two_phase_commit;
+
+service TwoPhaseCommitParticipant {
+  rpc TransactionVote (VoteRequest) returns (VoteReply) {}
+  rpc RecordDecision (DecisionAnnouncement) returns (DecisionConfirmation) {}
+}
+
+message VoteRequest {
+  uint32 transaction_id = 1;
+  string key = 2;
+  string value = 3;
+}
+
+message VoteReply {
+  bool commit = 1;
+}
+
+message DecisionAnnouncement {
+  bool commit = 1;
+}
+
+message DecisionConfirmation {
+  bool acknowledged = 1;
+}

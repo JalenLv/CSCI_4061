@@ -78,7 +78,7 @@ QUIZ Provided Code
   transaction or how it voted while waiting for transaction confirmation from
   the coordinator. How is this represented in the code?
   - ( ) As a string
-  - ( ) As an enumerated type
+  - (X) As an enumerated type
   - ( ) As an integer
   - ( ) As a boolean
 
@@ -88,7 +88,7 @@ QUIZ Provided Code
         operation and need to be saved for a later 'RecordDecision' operation.
   - ( ) We can't update the participant's data store to reflect the new key
         and value mapping until we get confirmation of a commit.
-  - ( ) Both of the above
+  - (X) Both of the above
   - ( ) None of the above
 
   How are the 'commit' and 'abort' outcomes represented, both in the
@@ -97,20 +97,20 @@ QUIZ Provided Code
   - ( ) As a string
   - ( ) As an enumerated type
   - ( ) As an integer
-  - ( ) As a boolean
+  - (X) As a boolean
 
   The coordinator has to create one grpc channel for each of the 2PC
   participants. How does it ensure these channels are properly closed?
   - ( ) Trick question: The starter code is a poor example of proper systems
         programming and does not ensure this.
-  - ( ) The coordinator uses 'try' and 'finally' to guarantee that all channels
+  - (X) The coordinator uses 'try' and 'finally' to guarantee that all channels
         are closed for either success or a failure case.
   - ( ) The coordinator uses each channel inside of its own 'with' block.
   - ( ) The coordinator uses an 'ExitStack' from the 'contextlib' module.
 
   What values are used for transaction IDs in this system?
   - ( ) The values are randomly generated
-  - ( ) The coordinator uses 'enumerate', so the IDs are 0, 1, 2, ...
+  - (X) The coordinator uses 'enumerate', so the IDs are 0, 1, 2, ...
   - ( ) The coordinator uses the hard-coded values 4, 8, 15, 16, 23, and 42
   - ( ) The coordinator uses the hard-coded values 4061, 4062, and 4063
 

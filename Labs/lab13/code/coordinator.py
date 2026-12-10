@@ -24,7 +24,25 @@ def execute_update(
     key: str,
     value: str,
 ) -> None:
-    raise NotImplementedError
+    vote_request = two_phase_commit_pb2.VoteRequest(
+        transaction_id=transaction_id, key=key, value=value
+    )
+
+    # Phase 1: collect votes one participant at a time
+    for i, stub in enumerate(stubs):
+        vote_reply = stub.TransactionVote(vote_request)
+        if not vote_reply.commit:
+            # Abort: tell this participant and everyone who already voted,
+            # and don't ask the remaining participants
+            abort = two_phase_commit_pb2.DecisionAnnouncement(commit=False)
+            for voted_stub in stubs[: i + 1]:
+                voted_stub.RecordDecision(abort)
+            return
+
+    # Phase 2: unanimous vote to commit
+    commit = two_phase_commit_pb2.DecisionAnnouncement(commit=True)
+    for stub in stubs:
+        stub.RecordDecision(commit)
 
 
 if __name__ == "__main__":

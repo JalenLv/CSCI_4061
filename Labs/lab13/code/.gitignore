@@ -1,0 +1,3 @@
+*.zip
+test_results/
+*_pb2*

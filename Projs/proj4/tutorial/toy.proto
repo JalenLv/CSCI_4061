@@ -1,0 +1,22 @@
+// A toy service for the tutorial. Not part of proj4.
+syntax = "proto3";
+
+package toy;
+
+service Calc {
+    // Squares every number in the request, after sleeping delay_sec seconds.
+    // Fails with INVALID_ARGUMENT if 'numbers' is empty.
+    rpc Square(SquareRequest) returns (SquareReply);
+}
+
+message SquareRequest {
+    int32 job_id = 1;
+    repeated double numbers = 2;
+    // How long the server pretends to work, in seconds
+    double delay_sec = 3;
+}
+
+message SquareReply {
+    int32 job_id = 1;
+    repeated double squares = 2;
+}

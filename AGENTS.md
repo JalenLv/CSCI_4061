@@ -12,8 +12,8 @@ below.
   report results. Don't edit their solutions (lab `code/`, `QUESTIONS.txt`,
   `Projs/*/code/`) unless asked; describe bugs and let them fix them. Reading
   their files is fine.
-- **Agent-owned files** (`Projs/projN/claudes-impl/`, `QUESTIONS-answered.md`)
-  are the exception: agents may edit them freely.
+- **Agent-owned files** (`Projs/projN/claudes-impl/`, `Projs/projN/tutorial/`,
+  `QUESTIONS-answered.md`) are the exception: agents may edit them freely.
 - Don't commit or push unless asked. Check `git log` first for message
   conventions and existing commits. No `Co-Authored-By` on the owner's work
   (any `code/` change, their quiz answers); commit it apart from agent work.
@@ -28,6 +28,7 @@ Projs/projN/desc/          Spec, converted from the Canvas page to projectN.md, 
 Projs/projN/quiz/          Project quiz, converted from Canvas to QUESTIONS.md, plus the agent's answered copy
 Projs/projN/code/          Unpacked starter zip, completed in place (the owner's submission)
 Projs/projN/claudes-impl/  Agent-owned reference implementation, if one was requested
+Projs/projN/tutorial/      Agent-owned primer with toy demos, if one was requested
 Quizzes/quizNN/            Weekly quiz, laid out like a project quiz
 ```
 

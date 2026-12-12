@@ -19,7 +19,11 @@ class WorkerServicer(federated_pb2_grpc.WorkerServicer):
     def __init__(self, worker_id: int, shard_ids: list[int]) -> None:
         self.worker_id = worker_id
         self.shard_ids = shard_ids
-        # TODO Part 1, Task 1: Add any state needed to shut this worker down
+        # Part 1, Task 1: Add any state needed to shut this worker down
+
+        # Set by `Shutdown()`, waited on by `run_worker()`
+        self.shutdown_requested = threading.Event()
+
         # TODO Part 2, Task 4: Add any state needed to train one model at a time
 
     # Train the model on the requested data shards
@@ -49,19 +53,24 @@ class WorkerServicer(federated_pb2_grpc.WorkerServicer):
     def Ping(
         self, request: federated_pb2.PingRequest, context: grpc.ServicerContext
     ) -> federated_pb2.PingReply:
-        # TODO Part 1, Task 1: Complete this method
+        # Part 1, Task 1: Complete this method
         # Print a message of the form:
         #   Round 1: Ping received
+
+        print(f"Round {request.round}: Ping received")
         return federated_pb2.PingReply()
 
     # Begin shutting down this worker
     def Shutdown(
         self, request: federated_pb2.ShutdownRequest, context: grpc.ServicerContext
     ) -> federated_pb2.ShutdownReply:
-        # TODO Part 1, Task 1: Complete this method
+        # Part 1, Task 1: Complete this method
         # You cannot stop the gRPC server from inside this method, because the
         # server still needs to deliver this method's reply. Instead, notify
         # the thread running run_worker() that it is time to stop the server.
+
+        # `Event.set()` sets the flag to `True` and notifies all
+        self.shutdown_requested.set()
         return federated_pb2.ShutdownReply()
 
 
@@ -93,7 +102,7 @@ def run_worker(
     shard_ids: list[int],
     interceptors: list[grpc.ServerInterceptor],
 ) -> None:
-    # TODO Part 1, Task 1: Complete this function
+    # Part 1, Task 1: Complete this function
     # 1. Create a gRPC server with a thread pool of SERVER_THREADS threads.
     #    You must pass 'interceptors' to grpc.server().
     # 2. Add a WorkerServicer to the server
@@ -105,7 +114,17 @@ def run_worker(
     #    still in progress, and wait until it has fully stopped
     # 7. Print a message of the form:
     #      Worker 1 shutting down
+    thread_pool = futures.ThreadPoolExecutor(max_workers=SERVER_THREADS)
+    server = grpc.server(thread_pool=thread_pool, interceptors=interceptors)
+    servicer = WorkerServicer(worker_id=worker_id, shard_ids=shard_ids)
+    federated_pb2_grpc.add_WorkerServicer_to_server(servicer=servicer, server=server)
+    server.add_insecure_port(f"localhost:{port}")
+    server.start()
+    print(f"Worker {worker_id} started")
 
     # TODO Part 1, Task 3: Extend this function
     # Call register_with_coordinator() between steps 4 and 5 above
-    pass
+
+    servicer.shutdown_requested.wait()
+    server.stop(grace=1).wait()
+    print(f"Worker {worker_id} shutting down")

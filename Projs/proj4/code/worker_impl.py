@@ -101,11 +101,17 @@ class WorkerServicer(federated_pb2_grpc.WorkerServicer):
 def register_with_coordinator(
     worker_id: int, port: int, coordinator_port: int, shard_ids: list[int]
 ) -> None:
-    # TODO Part 1, Task 3: Complete this function
+    # Part 1, Task 3: Complete this function
     # Send a Register request to the coordinator. The coordinator may not have
     # started yet, so the request must wait for the coordinator to become ready
     # rather than failing immediately.
-    pass
+
+    request = federated_pb2.RegisterRequest(
+        worker_id=worker_id, port=port, shard_ids=shard_ids
+    )
+    with grpc.insecure_channel(f"localhost:{coordinator_port}") as channel:
+        stub = federated_pb2_grpc.CoordinatorStub(channel)
+        stub.Register(request, wait_for_ready=True)
 
 
 # Run a worker until the coordinator tells it to shut down
@@ -141,8 +147,9 @@ def run_worker(
     server.start()
     print(f"Worker {worker_id} started")
 
-    # TODO Part 1, Task 3: Extend this function
+    # Part 1, Task 3: Extend this function
     # Call register_with_coordinator() between steps 4 and 5 above
+    register_with_coordinator(worker_id, port, coordinator_port, shard_ids)
 
     servicer.shutdown_requested.wait()
     server.stop(grace=1).wait()
